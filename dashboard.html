@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanceTracker - Dashboard</title>
+    <!-- External Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="finance-app">
+
+    <div class="dashboard-container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <div class="logo">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <h2>Finance<span>Tracker</span></h2>
+                </div>
+
+                <nav class="nav-links">
+                    <a href="dashboard.html" class="active"><i class="fa-solid fa-table-cells-large"></i> Dashboard</a>
+                    <a href="transactions.html"><i class="fa-solid fa-arrow-right-arrow-left"></i> Transactions</a>
+                    <a href="category.html"><i class="fa-solid fa-tag"></i> Categories</a>
+                    <a href="budget.html"><i class="fa-solid fa-piggy-bank"></i> Budgets</a>
+                </nav>
+            </div>
+
+            <!-- Profile pinned to bottom -->
+            <div class="sidebar-footer">
+                <div class="user-details">
+                    <!-- Added IDs here -->
+                    <p class="user-name" id="display-name">Guest User</p>
+                    <p class="user-email" id="display-email">loading...</p>
+                </div>
+                <!-- Wrapped icon in a link to logout.php -->
+                <a href="logout.php" title="Logout">
+                    <i class="fa-solid fa-arrow-right-from-bracket logout-btn" id="logout-btn"></i>
+                </a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="header-left">
+                    <h1>Dashboard</h1>
+                    <p>Overview of your financial health</p>
+                </div>
+                <div class="header-right">
+                    <!-- Theme Toggle -->
+                    <i class="fa-regular fa-moon theme-btn" id="theme-toggle"></i>
+                </div>
+            </header>
+
+
+            <!-- STATS ROW (3 Cards) -->
+            <div class="stats-grid">
+                <!-- Current Balance -->
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>Current Balance</span>
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                    <h2 id="total-balance">RM 0.00</h2>
+                    <small>Total Income - Total Expense</small>
+                </div>
+
+                <!-- Monthly Income -->
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>Monthly Income</span>
+                        <i class="fa-solid fa-arrow-trend-up income-text"></i>
+                    </div>
+                    <h2 class="income-text" id="total-income">RM 0.00</h2>
+                    <small id="income-prev">Previous: RM0.00</small>
+                </div>
+
+                <!-- Monthly Expense -->
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>Monthly Expense</span>
+                        <i class="fa-solid fa-arrow-trend-down expense-text"></i>
+                    </div>
+                    <h2 class="expense-text" id="total-expense">RM 0.00</h2>
+                    <small id="expense-prev">Previous: RM0.00</small>
+                </div>
+            </div>
+
+            <!-- RECENT TRANSACTIONS SECTION -->
+            <div class="content-card">
+                <h3>Recent Transactions</h3>
+                <ul id="recent-transaction-list" class="transaction-list">
+                    <!-- JavaScript will inject transactions here -->
+                </ul>
+                <div id="empty-state" class="empty-state">
+                    <!-- Placeholder for the illustration seen in reference -->
+                    <div class="empty-illustration">
+                        <i class="fa-solid fa-receipt"></i>
+                    </div>
+                    <p>No transactions yet. Add your first transaction!</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // This function runs on every page to ensure someone is logged in
+        async function protectPage() {
+            const response = await fetch('session_info.php');
+            const data = await response.json();
+
+            if (!data.logged_in) {
+                // Kick them back to login if they try to sneak in
+                window.location.href = 'login.html';
+            } else {
+                // Fill the sidebar with their real email
+                document.getElementById('display-email').innerText = data.email;
+                document.getElementById('display-name').innerText = data.email.split('@')[0];
+            }
+        }
+        protectPage();
+    </script>
+
+</body>
+
+</html>

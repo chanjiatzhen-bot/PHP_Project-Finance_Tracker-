@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanceTracker - Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="auth-page">
+
+    <div class="auth-container">
+        <!-- LEFT SIDE: BRANDING & IMAGE -->
+        <div class="auth-banner">
+            <div class="banner-content">
+                <h1>Finance<span>Tracker</span></h1>
+                <p>Take control of your finances with clarity and confidence.</p>
+            </div>
+            <!-- You can add your image source here -->
+            <div class="banner-overlay"></div>
+        </div>
+
+        <!-- RIGHT SIDE: LOGIN FORM -->
+        <div class="auth-form-section">
+            <div class="login-card">
+                <div class="login-header">
+                    <h2>Welcome back</h2>
+                    <p>Enter your credentials to access your account</p>
+                </div>
+
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="email" placeholder="you@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="password" placeholder="••••••••" required>
+                            <!-- The Eye Icon -->
+                            <i class="fa-solid fa-eye-slash" id="togglePassword"></i>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="add-transaction-btn login-btn">Sign in</button>
+                </form>
+
+                <div class="login-footer">
+                    <p>Don't have an account? <a href="signup.html">Sign up</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,953 @@
+/* =======================================================
+   1. CORE THEME & VARIABLES
+   ======================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* LIGHT MODE */
+    --primary: #004d40;
+    /* Forest Green */
+    --bg-body: #f8f9fa;
+    --bg-sidebar: #ffffff;
+    --card-bg: #ffffff;
+    --text-main: #1a1a1a;
+    --text-muted: #718096;
+    --border: #eef0f2;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+
+    --income: #2ecc71;
+    --expense: #e74c3c;
+    --active-text: #ffffff;
+    /* White text on dark green */
+}
+
+body.dark-mode {
+    /* DARK MODE (Cyber-Slate) */
+    --bg-body: #0b1120;
+    /* Deep Navy Body */
+    --bg-sidebar: #0f172a;
+    /* Darker Navy Sidebar */
+    --card-bg: #1e293b;
+    /* Slate Blue Cards */
+    --text-main: #f8fafc;
+    /* Off-White Text */
+    --text-muted: #94a3b8;
+    /* Muted Slate Text */
+    --border: #334155;
+    /* Subtle Navy Border */
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+
+    --primary: #2dd4bf;
+    /* Neon Teal */
+    --income: #34d399;
+    /* Brighter green */
+    --expense: #fb7185;
+    /* Brighter coral */
+    --active-text: #0b1120;
+    /* Dark text on teal bg */
+}
+
+/* =======================================================
+   2. GLOBAL STYLES
+   ======================================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    font-size: 62.5%;
+    /* 1rem = 10px */
+}
+
+body {
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    transition: background 0.3s ease, color 0.3s ease;
+    height: 100vh;
+}
+
+/* =======================================================
+   3. LAYOUT STRUCTURE
+   ======================================================= */
+.dashboard-container {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    height: 100vh;
+    width: 100%;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    background: var(--bg-sidebar);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 2.5rem 0;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+}
+
+.logo {
+    padding: 0 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--primary);
+    margin-bottom: 4rem;
+}
+
+.logo h2 {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+/* Navigation Links */
+.nav-links {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 0 1.2rem;
+    gap: 0.5rem;
+}
+
+.nav-links a {
+    padding: 1.2rem 1.8rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-radius: 10px;
+    transition: 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--text-main);
+    background: rgba(0, 0, 0, 0.03);
+}
+
+body.dark-mode .nav-links a:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.nav-links a.active {
+    background: var(--primary);
+    color: var(--active-text) !important;
+}
+
+.nav-links a.active i {
+    color: var(--active-text) !important;
+}
+
+/* Sidebar Profile Footer */
+.sidebar-footer {
+    padding: 2rem 2.5rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+}
+
+.user-details .user-name {
+    font-weight: 600;
+    font-size: 1.4rem;
+    display: block;
+    color: var(--text-main);
+}
+
+.user-details .user-email {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+}
+
+.logout-btn {
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: 0.2s;
+}
+
+.logout-btn:hover {
+    color: var(--expense);
+}
+
+/* =======================================================
+   4. MAIN DASHBOARD CONTENT
+   ======================================================= */
+.main-content {
+    padding: 4rem 6%;
+    overflow-y: auto;
+    background-color: var(--bg-body);
+}
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 2rem;
+    margin-bottom: 4rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.main-header h1 {
+    font-size: 3.2rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.main-header p {
+    color: var(--text-muted);
+    font-size: 1.5rem;
+}
+
+.theme-btn {
+    font-size: 2.5rem;
+    cursor: pointer;
+    color: var(--text-main);
+    transition: 0.3s;
+}
+
+/* --- STAT CARDS --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+    margin-bottom: 3.5rem;
+}
+
+.stat-card {
+    background: var(--card-bg);
+    padding: 2.2rem 2.5rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    transition: 0.3s ease;
+}
+
+.stat-card-header {
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-muted);
+    font-size: 1.4rem;
+    margin-bottom: 1.5rem;
+}
+
+.stat-card h2 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.stat-card small {
+    color: var(--text-muted);
+    font-size: 1.2rem;
+}
+
+/* --- CONTENT CARDS --- */
+.content-card {
+    background: var(--card-bg);
+    padding: 3rem;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 3rem;
+    transition: 0.3s ease;
+}
+
+.empty-illustration {
+    font-size: 5rem;
+    opacity: 0.1;
+    position: center;
+    margin-right: 30rem;
+}
+
+.empty-state p {
+    margin-right: 25rem;
+}
+
+
+
+
+.content-card h3 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 2rem;
+}
+
+.chart-wrapper {
+    height: 350px;
+    width: 100%;
+}
+
+/* =======================================================
+   5. ACCENTS & RESPONSIVE
+   ======================================================= */
+.income-text {
+    color: var(--income);
+}
+
+.expense-text {
+    color: var(--expense);
+}
+
+/* Glow Effects for Dark Mode */
+body.dark-mode .income-text {
+    text-shadow: 0 0 15px rgba(46, 204, 113, 0.2);
+}
+
+body.dark-mode .expense-text {
+    text-shadow: 0 0 15px rgba(248, 113, 113, 0.2);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 5rem 0;
+    color: var(--text-muted);
+    font-size: 1.6rem;
+}
+
+@media (max-width: 1100px) {
+    .dashboard-container {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- Transactions Table --- */
+/* --- HEADER LINE & MOON --- */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 2rem;
+    margin-bottom: 3.5rem;
+    border-bottom: 1.5px solid var(--border);
+    /* THE LINE */
+}
+
+.theme-icon {
+    font-size: 3rem;
+    /* BIG MOON */
+    cursor: pointer;
+    color: var(--text-main);
+    transition: 0.3s;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+}
+
+/* --- SEARCH BOX --- */
+.search-box {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 0.8rem 1.5rem;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-box input {
+    background: transparent;
+    border: none;
+    color: var(--text-main);
+    font-size: 1.4rem;
+    outline: none;
+}
+
+/* --- FILTER PILLS & ADD BUTTON --- */
+.action-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3rem;
+}
+
+.filter-pills {
+    display: flex;
+    gap: 1rem;
+}
+
+.pill {
+    padding: 0.8rem 2.2rem;
+    border-radius: 50px;
+    background: #2dd4bf;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 1.4rem;
+    transition: 0.3s;
+}
+
+.pill.active {
+    background-color: #2dd4bf;
+    /* Forces solid Forest Green */
+    color: #ffffff !important;
+    /* Forces white text */
+    border-color: var(--primary);
+    font-weight: 600;
+    box-shadow: 0 4px 10px rgba(0, 77, 64, 0.2);
+    /* Subtle green glow */
+}
+
+.add-btn {
+    background: #2dd4bf;
+    color: var(--active-text);
+    padding: 1rem 2rem;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* --- PREMIUM TABLE STYLING --- */
+.transaction-table-container {
+    padding: 0 !important;
+    /* Table looks better touching edges */
+    overflow: hidden;
+}
+
+.premium-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.premium-table th {
+    text-align: left;
+    padding: 2rem;
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.premium-table td {
+    padding: 1.8rem 2rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 1.5rem;
+}
+
+.desc-cell {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-weight: 500;
+}
+
+.icon-circle {
+    width: 35px;
+    height: 35px;
+    background: var(--bg-body);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+}
+
+.category-badge {
+    background: var(--bg-body);
+    padding: 0.5rem 1.2rem;
+    border-radius: 20px;
+    font-size: 1.2rem;
+    color: var(--text-muted);
+}
+
+/* --- Modal Background --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: var(--card-bg);
+    width: 100%;
+    max-width: 500px;
+    padding: 3.5rem;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+}
+
+.form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.empty-state {
+    margin-left: 20rem;
+    position: center;
+    font-size: 1.8rem;
+}
+
+/* =======================================================
+   MODAL TEXT & INPUT FIXES
+   ======================================================= */
+
+/* 1. Make Labels Bold and Dark */
+.form-group label {
+    display: block;
+    margin-bottom: 0.8rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-main);
+    /* Uses your primary text color */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* 2. Fix Input and Select Text Visibility */
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 1.2rem 1.5rem;
+    background: var(--bg-body);
+    /* Slightly off-white/navy */
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+
+    /* THE FIX: Set a solid color for the text you type */
+    color: var(--text-main) !important;
+    font-size: 1.5rem;
+    font-weight: 500;
+    outline: none;
+    transition: 0.3s;
+}
+
+/* 3. Fix the Placeholder (The 'ghost' text) */
+.form-group input::placeholder {
+    color: var(--text-muted);
+    opacity: 0.7;
+}
+
+/* 4. Style the "Save Entry" Button to be SOLID */
+.save-btn {
+    width: 100%;
+    background-color: #2dd4bf;
+    /* Your signature Teal */
+    color: var(--active-text) !important;
+    /* Black or White based on theme */
+    padding: 1.5rem;
+    border-radius: 12px;
+    font-size: 1.6rem;
+    font-weight: 800;
+    border: none;
+    cursor: pointer;
+    margin-top: 2rem;
+    transition: 0.3s;
+}
+
+.save-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(45, 212, 191, 0.3);
+    filter: brightness(1.1);
+}
+
+/* 5. Special fix for the Dropdown (Select) options */
+.form-group select option {
+    background-color: var(--card-bg);
+    color: var(--text-main);
+}
+
+/* --- CATEGORY PAGE SPECIFICS --- */
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+}
+
+.cat-card {
+    text-align: center;
+    padding: 3rem 2rem !important;
+    position: relative;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.cat-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+}
+
+.cat-icon-wrapper {
+    width: 60px;
+    height: 60px;
+    background: var(--bg-body);
+    color: var(--primary);
+    font-size: 2.4rem;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    transition: 0.3s;
+}
+
+.cat-card:hover .cat-icon-wrapper {
+    background: var(--primary);
+    color: white;
+}
+
+.cat-card h4 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.cat-card span {
+    font-size: 1.3rem;
+    color: var(--text-muted);
+}
+
+/* Delete button hidden until hover */
+.cat-delete {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    opacity: 0;
+    color: var(--expense);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cat-card:hover .cat-delete {
+    opacity: 1;
+}
+
+/* --- BUDGET GRID --- */
+.budget-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2.5rem;
+}
+
+.budget-card {
+    position: relative;
+    padding: 3rem !important;
+}
+
+/* Header of the Budget Card */
+.budget-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+}
+
+.budget-title h4 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.budget-title small {
+    font-size: 1.3rem;
+    color: var(--text-muted);
+}
+
+/* Percent Pill */
+.percent-badge {
+    background: rgba(0, 77, 64, 0.1);
+    color: var(--primary);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+/* --- PROGRESS BAR --- */
+.progress-outer {
+    width: 100%;
+    height: 12px;
+    background: var(--bg-body);
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+}
+
+.progress-inner {
+    height: 100%;
+    background: var(--income);
+    /* Default Green */
+    border-radius: 10px;
+    transition: width 0.6s ease-in-out;
+}
+
+.progress-inner.danger {
+    background: var(--expense);
+    /* Red when over 90% */
+}
+
+.remaining-text {
+    font-size: 1.3rem;
+    color: var(--text-muted);
+}
+
+.remaining-text span {
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+/* --- DELETE ACTION --- */
+.trash-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 1.4rem;
+    transition: 0.3s;
+    opacity: 0;
+    /* Hidden by default */
+}
+
+.budget-card:hover .trash-btn {
+    opacity: 1;
+}
+
+.trash-btn:hover {
+    color: var(--expense);
+}
+
+/* --- MODAL UPDATES --- */
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2.5rem;
+}
+
+.close-modal {
+    font-size: 2.2rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.close-modal:hover {
+    color: var(--expense);
+    transform: rotate(90deg);
+}
+
+.cancel-link {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 1.4rem;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.cancel-link:hover {
+    text-decoration: underline;
+}
+
+.add-transaction-btn {
+    background: #2dd4bf;
+    color: var(--active-text);
+    padding: 1rem 2rem;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+
+}
+
+/* =======================================================
+   6. LOGIN PAGE STYLING (SPLIT SCREEN)
+   ======================================================= */
+.auth-page {
+    background-color: #ffffff;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.auth-container {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+}
+
+/* --- Left Side Banner --- */
+.auth-banner {
+    flex: 1.2;
+    /* Takes up more space */
+    position: relative;
+    background: url('https://images.unsplash.com/photo-1611974715853-2b8ef9ec3d0f?q=80&w=2070&auto=format&fit=crop');
+    /* Replace with your image link */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 0 8%;
+}
+
+.banner-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.5));
+    z-index: 1;
+}
+
+.banner-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+}
+
+.banner-content h1 {
+    font-size: 5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.banner-content h1 span {
+    color: #cbd5e0;
+    /* Muted light grey */
+    font-weight: 300;
+}
+
+.banner-content p {
+    font-size: 2rem;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 450px;
+    line-height: 1.6;
+}
+
+/* --- Right Side Form --- */
+.auth-form-section {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--bg-body);
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 4rem;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border);
+}
+
+.login-header {
+    margin-bottom: 3.5rem;
+}
+
+.login-header h2 {
+    font-size: 2.8rem;
+    color: #1a1a1a;
+    margin-bottom: 0.8rem;
+}
+
+.login-header p {
+    font-size: 1.4rem;
+    color: var(--text-muted);
+}
+
+.login-btn {
+    width: 100%;
+    padding: 1.5rem !important;
+    font-size: 1.6rem !important;
+    margin-top: 2rem;
+}
+
+.login-footer {
+    margin-top: 2.5rem;
+    text-align: center;
+}
+
+.login-footer p {
+    font-size: 1.4rem;
+    color: var(--text-muted);
+}
+
+.login-footer a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.login-footer a:hover {
+    text-decoration: underline;
+}
+
+/* --- Password Eye Styling --- */
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding-right: 4.5rem; /* Make room for the icon so text doesn't go under it */
+}
+
+#togglePassword {
+    position: absolute;
+    right: 1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: var(--text-muted);
+    font-size: 1.6rem;
+    transition: 0.3s;
+}
+
+#togglePassword:hover {
+    color: var(--primary); /* Glows teal/red when you hover */
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .auth-banner {
+        display: none;
+    }
+
+    /* Hide banner on mobile */
+    .auth-form-section {
+        background: white;
+    }
+
+    .login-card {
+        box-shadow: none;
+        border: none;
+    }
+}
